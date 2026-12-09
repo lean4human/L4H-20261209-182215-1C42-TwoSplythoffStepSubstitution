@@ -24,6 +24,30 @@
           "value": "若答案为肯定，则必败局面之间的完整步长序列具有三字母替换表示。表 9 提出的一个候选是 Tribonacci 词。"
         }
       },
+      "review": {
+        "boundary_cases": "The origin is a losing position used by the recurrence. The first step joins the first two nonzero positions. Single moves may clear a pile, while a split requires a double and two positive resulting piles.",
+        "correspondence": {
+          "conclusion": "The positive proposition asks for a complete table and its coding together with a substitution on three letters for which the infinite word equals the concatenation of its substituted letters.",
+          "correspondence": "The losing-table biconditional recovers normal-play losing positions by induction on the pile sum. Injectivity and surjectivity give exactly three realized step types. Positive image lengths make the blockwise equality equivalent to the displayed infinite equality.",
+          "definitions": "The frozen definitions give sorted natural pairs, single moves, bounded positive double moves and splits after clearing a pile. The losing-set recursion includes the origin and the word uses signed differences of successive nonzero losing positions.",
+          "hypotheses": "This is normal play with nonnegative piles. The double bound is strict at two. Each of the three letters codes a different step and occurs in the word. A nontrivial substitution has positive finite image lengths with at least one greater than one.",
+          "reviewer": "site-review-hV3oTLcFNYrqgyRfTZU6HgMicPjfsjnWxP8AiGvWNcc",
+          "scope": "The registered branch is a = 2. Table 9 proposes Tribonacci as a candidate and any substitution satisfying the specified conditions can witness the proposition. The same paper separately poses the finite-step question and the a = 3 branch.",
+          "source_statement": "Section 10, printed page 19, asks in the second sentence of the Question whether the step word is fixed by a three-letter substitution. This entry fixes a = 2, using printed page 18 and Table 9 to identify the game and the steps."
+        },
+        "dependencies": "The target imports Mathlib and uses the frozen definitions and basic types. The source reading uses Sections 1, 2, 3, 4 and 10. The separate Section 9 row and column proof covers a = 1.",
+        "domains": "Pile sizes and sequence indices range over natural numbers including zero. Step coordinates are integers. Letters are Fin 3 and substitution images are finite lists of these letters.",
+        "evidence": {
+          "audit_sha256": "9fd6ec60dc28d110b34e0fd2c6563d396bbcdea296491821e56285d2dcb6983e",
+          "owner_pull_request": 1,
+          "proposal_sha256": "72b3897c1ace665dab08ff524e8a57e7af3d4c5c260e179da09612f8214eaff5"
+        },
+        "nonvacuity": "The normal-play predicate fixes membership at every sorted position, and the distinct observed steps in Table 9 give all three letters in its prefix. The positive image lengths cover every word index in the fixed-point requirement.",
+        "preparer": "site-publication-dbab4af266da373f52707f3ff4f6167a603ef0cf",
+        "reviewer": "site-review-hV3oTLcFNYrqgyRfTZU6HgMicPjfsjnWxP8AiGvWNcc",
+        "source_sha256": "293e2cc051ea2ff151bab82ac489bfcef5458018389a6158166de602cdf764e9",
+        "target_digest": "14ad5f28f27405afd10cb9046ac677cab0236775feee97ef3c42d617482e7cb3"
+      },
       "source": {
         "authors": [
           "Robbert Fokkink",
@@ -35,7 +59,7 @@
         "revision": "dbab4af266da373f52707f3ff4f6167a603ef0cf",
         "sha256": "293e2cc051ea2ff151bab82ac489bfcef5458018389a6158166de602cdf764e9"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "14ad5f28f27405afd10cb9046ac677cab0236775feee97ef3c42d617482e7cb3"
     }
   }
