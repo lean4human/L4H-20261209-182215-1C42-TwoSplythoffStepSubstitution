@@ -9,5 +9,34 @@
   "harness_revision": "7c4d354f939d2feac97eac7fb0ee0a1ef09fe091",
   "repository": "lean4human/L4H-20261209-182215-1C42-TwoSplythoffStepSubstitution",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "List the nonzero $P$-positions of $2$-Splythoff Nim as $(A_n,B_n)_{n\\ge 0}$, with $A_n\\le B_n$ and $A_n$ strictly increasing. For each $n\\ge 0$, form the step $d_n=(A_{n+1}-A_n,B_{n+1}-B_n)\\in\\mathbb{Z}^2$. Can the steps be encoded by a word $w=w_0w_1w_2\\cdots$ over $\\{0,1,2\\}$ using a distinct step for each letter, with all three letters occurring, so that\n$$w=\\sigma(w_0)\\sigma(w_1)\\sigma(w_2)\\cdots$$\nfor some substitution $\\sigma$? Each letter must be sent to a nonempty finite word over $\\{0,1,2\\}$, and at least one image must have length greater than $1$.",
+          "title": "Fokkink–Rust’s three-letter substitution question for 2-Splythoff Nim",
+          "value": "A positive answer would give a substitution representation of the entire sequence of steps between losing positions. Table 9 proposes the Tribonacci word as one candidate."
+        },
+        "zh": {
+          "statement": "将 $2$-Splythoff Nim 的非零必败局面列为 $(A_n,B_n)_{n\\ge 0}$，其中 $A_n\\le B_n$，且 $A_n$ 严格递增。对每个 $n\\ge 0$，取相邻两列之间的步长 $d_n=(A_{n+1}-A_n,B_{n+1}-B_n)\\in\\mathbb{Z}^2$。能否用字母表 $\\{0,1,2\\}$ 上的无限词 $w=w_0w_1w_2\\cdots$ 编码这些步长，使每个字母对应不同的步长，三个字母都出现，并且对某个替换 $\\sigma$ 有\n$$w=\\sigma(w_0)\\sigma(w_1)\\sigma(w_2)\\cdots$$\n其中每个字母的像都是 $\\{0,1,2\\}$ 上的非空有限词，且至少有一个像的长度大于 $1$。",
+          "title": "Fokkink–Rust 的 2-Splythoff Nim 三字母替换问题",
+          "value": "若答案为肯定，则必败局面之间的完整步长序列具有三字母替换表示。表 9 提出的一个候选是 Tribonacci 词。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Robbert Fokkink",
+          "Dan Rust"
+        ],
+        "locator": "arXiv:1904.08339v2, §10, printed p. 19, second sentence of the Question for a = 2. Table 9 is on printed p. 18.",
+        "path": "README.md",
+        "prior_credit": "Robbert Fokkink and Dan Rust posed the question and gave Table 9 as numerical evidence. They proposed the Tribonacci fixed word with letters 0, 1 and 2 coding (1,5), (2,4) and (1,3), respectively. The fixed preprint presents this correspondence as an observation about the table.",
+        "revision": "dbab4af266da373f52707f3ff4f6167a603ef0cf",
+        "sha256": "293e2cc051ea2ff151bab82ac489bfcef5458018389a6158166de602cdf764e9"
+      },
+      "state": "preparing",
+      "target_digest": "14ad5f28f27405afd10cb9046ac677cab0236775feee97ef3c42d617482e7cb3"
+    }
+  }
 }
