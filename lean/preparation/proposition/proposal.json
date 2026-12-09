@@ -1,0 +1,124 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Pile sizes are nonnegative integers. On each turn the player may remove a positive number of counters from one pile,",
+      "id": "single-move",
+      "lean_fragment": "  (∃ u v : ℕ, q = twoSplythoffSorted u v ∧\n    ((u < p.1 ∧ v = p.2) ∨ (u = p.1 ∧ v < p.2)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "or remove $x$ and $y$ counters from the two piles respectively, with $x,y>0$ and $|x-y|<2$. Each removal must fit within its pile.",
+      "id": "double-move",
+      "lean_fragment": "  (∃ x y : ℕ, 0 < x ∧ x ≤ p.1 ∧ 0 < y ∧ y ≤ p.2 ∧\n    max x y - min x y < 2 ∧\n    (q = twoSplythoffSorted (p.1 - x) (p.2 - y)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "If this second kind of move empties a pile and leaves enough counters in the other pile, the same move may split the remainder into two positive piles. The order of the piles is immaterial.",
+      "id": "split-move",
+      "lean_fragment": "      ((x = p.1 ∨ y = p.2) ∧ 0 < q.1 ∧ q.1 ≤ q.2 ∧\n        q.1 + q.2 = (p.1 - x) + (p.2 - y))))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Play is normal, so a player with no legal move loses. A $P$-position is losing for the player to move under optimal play.",
+      "id": "losing-position-recurrence",
+      "lean_fragment": "  p = (0, 0) ∨ ∃ n : ℕ, positions n = p\n\ndef twoSplythoffLosingTable (positions : ℕ → ℕ × ℕ) : Prop :=\n  (∀ n : ℕ, (positions n).1 ≤ (positions n).2 ∧ positions n ≠ (0, 0)) ∧\n  StrictMono (fun n => (positions n).1) ∧\n  (∀ p : ℕ × ℕ, p.1 ≤ p.2 →\n    (twoSplythoffIsListed positions p ↔\n      ¬ ∃ q : ℕ × ℕ, twoSplythoffMove p q ∧ twoSplythoffIsListed positions q))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "List the nonzero $P$-positions of $2$-Splythoff Nim as $(A_n,B_n)_{n\\ge 0}$, with $A_n\\le B_n$ and $A_n$ strictly increasing.",
+      "id": "nonzero-ordered-table",
+      "lean_fragment": "  (∀ n : ℕ, (positions n).1 ≤ (positions n).2 ∧ positions n ≠ (0, 0)) ∧\n  StrictMono (fun n => (positions n).1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each $n\\ge 0$, form the step $d_n=(A_{n+1}-A_n,B_{n+1}-B_n)\\in\\mathbb{Z}^2$.",
+      "id": "signed-successive-steps",
+      "lean_fragment": "def twoSplythoffStep (positions : ℕ → ℕ × ℕ) (n : ℕ) : ℤ × ℤ :=\n  (((positions (n + 1)).1 : ℤ) - (positions n).1,\n   ((positions (n + 1)).2 : ℤ) - (positions n).2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Can the steps be encoded by a word $w=w_0w_1w_2\\cdots$ over $\\{0,1,2\\}$ using a distinct step for each letter, with all three letters occurring, so that",
+      "id": "three-letter-step-code",
+      "lean_fragment": "    Function.Injective decode ∧ Function.Surjective word ∧\n    (∀ n : ℕ, decode (word n) = twoSplythoffStep positions n)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Each letter must be sent to a nonempty finite word over $\\{0,1,2\\}$, and at least one image must have length greater than $1$.",
+      "id": "nontrivial-substitution",
+      "lean_fragment": "    (∀ a : Fin 3, 0 < (σ a).length) ∧\n    (∃ a : Fin 3, 1 < (σ a).length)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$w=\\sigma(w_0)\\sigma(w_1)\\sigma(w_2)\\cdots$$",
+      "id": "infinite-fixed-point",
+      "lean_fragment": "    (∀ (n : ℕ) (j : Fin (σ (word n)).length),\n      word (twoSplythoffImageStart σ word n + j.val) = (σ (word n)).get j)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-dbab4af266da373f52707f3ff4f6167a603ef0cf",
+  "reading": {
+    "en": {
+      "contribution": "The frozen target expresses the complete 2-Splythoff losing table and its signed step code. It asks for a nonerasing three-letter substitution that fixes the word and sends at least one letter to an image of length greater than one.",
+      "credit": "Robbert Fokkink and Dan Rust posed the question in Section 10 of arXiv:1904.08339v2. Table 9 records their numerical evidence for the Tribonacci candidate.",
+      "motivation": "The losing positions of this two-pile game form a table whose successive differences suggest a three-letter substitution. The question asks for this structure across the infinite table.",
+      "statement": "List the nonzero $P$-positions of $2$-Splythoff Nim as $(A_n,B_n)_{n\\ge 0}$, with $A_n\\le B_n$ and $A_n$ strictly increasing. For each $n\\ge 0$, form the step $d_n=(A_{n+1}-A_n,B_{n+1}-B_n)\\in\\mathbb{Z}^2$. Can the steps be encoded by a word $w=w_0w_1w_2\\cdots$ over $\\{0,1,2\\}$ using a distinct step for each letter, with all three letters occurring, so that\n$$w=\\sigma(w_0)\\sigma(w_1)\\sigma(w_2)\\cdots$$\nfor some substitution $\\sigma$? Each letter must be sent to a nonempty finite word over $\\{0,1,2\\}$, and at least one image must have length greater than $1$.",
+      "title": "Fokkink–Rust’s three-letter substitution question for 2-Splythoff Nim"
+    },
+    "zh": {
+      "contribution": "冻结目标形式化了 2-Splythoff Nim 的完整必败局面表、带符号的相邻步长，以及使其编码词成为不动词的三字母替换。",
+      "credit": "Robbert Fokkink 与 Dan Rust 在 arXiv:1904.08339v2 第 10 节提出此问，并在表 9 给出支持 Tribonacci 候选的有限数值证据。",
+      "motivation": "双堆游戏的必败局面按较小堆的大小排列后，相邻局面的步长呈现三字母替换的规律。原题询问这种表示能否覆盖整张无限表。",
+      "statement": "将 $2$-Splythoff Nim 的非零必败局面列为 $(A_n,B_n)_{n\\ge 0}$，其中 $A_n\\le B_n$，且 $A_n$ 严格递增。对每个 $n\\ge 0$，取相邻两列之间的步长 $d_n=(A_{n+1}-A_n,B_{n+1}-B_n)\\in\\mathbb{Z}^2$。能否用字母表 $\\{0,1,2\\}$ 上的无限词 $w=w_0w_1w_2\\cdots$ 编码这些步长，使每个字母对应不同的步长，三个字母都出现，并且对某个替换 $\\sigma$ 有\n$$w=\\sigma(w_0)\\sigma(w_1)\\sigma(w_2)\\cdots$$\n其中每个字母的像都是 $\\{0,1,2\\}$ 上的非空有限词，且至少有一个像的长度大于 $1$。",
+      "title": "Fokkink–Rust 的 2-Splythoff Nim 三字母替换问题"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-182215-1C42-TwoSplythoffStepSubstitution",
+  "review_scope": {
+    "boundary_cases": "The origin is a losing position used by the recurrence. The first step joins the first two nonzero positions. Single moves may clear a pile, while a split requires a double and two positive resulting piles.",
+    "correspondence": {
+      "conclusion": "The positive proposition asks for a complete table and its coding together with a substitution on three letters for which the infinite word equals the concatenation of its substituted letters.",
+      "correspondence": "The losing-table biconditional recovers normal-play losing positions by induction on the pile sum. Injectivity and surjectivity give exactly three realized step types. Positive image lengths make the blockwise equality equivalent to the displayed infinite equality.",
+      "definitions": "The frozen definitions give sorted natural pairs, single moves, bounded positive double moves and splits after clearing a pile. The losing-set recursion includes the origin and the word uses signed differences of successive nonzero losing positions.",
+      "hypotheses": "This is normal play with nonnegative piles. The double bound is strict at two. Each of the three letters codes a different step and occurs in the word. A nontrivial substitution has positive finite image lengths with at least one greater than one.",
+      "reviewer": "site-review-hV3oTLcFNYrqgyRfTZU6HgMicPjfsjnWxP8AiGvWNcc",
+      "scope": "The registered branch is a = 2. Table 9 proposes Tribonacci as a candidate and any substitution satisfying the specified conditions can witness the proposition. The same paper separately poses the finite-step question and the a = 3 branch.",
+      "source_statement": "Section 10, printed page 19, asks in the second sentence of the Question whether the step word is fixed by a three-letter substitution. This entry fixes a = 2, using printed page 18 and Table 9 to identify the game and the steps."
+    },
+    "dependencies": "The target imports Mathlib and uses the frozen definitions and basic types. The source reading uses Sections 1, 2, 3, 4 and 10. The separate Section 9 row and column proof covers a = 1.",
+    "domains": "Pile sizes and sequence indices range over natural numbers including zero. Step coordinates are integers. Letters are Fin 3 and substitution images are finite lists of these letters.",
+    "nonvacuity": "The normal-play predicate fixes membership at every sorted position, and the distinct observed steps in Table 9 give all three letters in its prefix. The positive image lengths cover every word index in the fixed-point requirement.",
+    "preparer": "site-publication-dbab4af266da373f52707f3ff4f6167a603ef0cf",
+    "reviewer": "site-review-hV3oTLcFNYrqgyRfTZU6HgMicPjfsjnWxP8AiGvWNcc",
+    "source_sha256": "293e2cc051ea2ff151bab82ac489bfcef5458018389a6158166de602cdf764e9",
+    "target_digest": "14ad5f28f27405afd10cb9046ac677cab0236775feee97ef3c42d617482e7cb3"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Robbert Fokkink",
+      "Dan Rust"
+    ],
+    "locator": "arXiv:1904.08339v2, §10, printed p. 19, second sentence of the Question for a = 2. Table 9 is on printed p. 18.",
+    "path": "README.md",
+    "prior_credit": "Robbert Fokkink and Dan Rust posed the question and gave Table 9 as numerical evidence. They proposed the Tribonacci fixed word with letters 0, 1 and 2 coding (1,5), (2,4) and (1,3), respectively. The fixed preprint presents this correspondence as an observation about the table.",
+    "revision": "dbab4af266da373f52707f3ff4f6167a603ef0cf",
+    "sha256": "293e2cc051ea2ff151bab82ac489bfcef5458018389a6158166de602cdf764e9"
+  },
+  "source_digest": "293e2cc051ea2ff151bab82ac489bfcef5458018389a6158166de602cdf764e9",
+  "sources": {
+    "README.md": {
+      "sha256": "293e2cc051ea2ff151bab82ac489bfcef5458018389a6158166de602cdf764e9"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef twoSplythoffSorted (x y : ℕ) : ℕ × ℕ :=\n  (min x y, max x y)\n\ndef twoSplythoffMove (p q : ℕ × ℕ) : Prop :=\n  (∃ u v : ℕ, q = twoSplythoffSorted u v ∧\n    ((u < p.1 ∧ v = p.2) ∨ (u = p.1 ∧ v < p.2))) ∨\n  (∃ x y : ℕ, 0 < x ∧ x ≤ p.1 ∧ 0 < y ∧ y ≤ p.2 ∧\n    max x y - min x y < 2 ∧\n    (q = twoSplythoffSorted (p.1 - x) (p.2 - y) ∨\n      ((x = p.1 ∨ y = p.2) ∧ 0 < q.1 ∧ q.1 ≤ q.2 ∧\n        q.1 + q.2 = (p.1 - x) + (p.2 - y))))\n\ndef twoSplythoffIsListed (positions : ℕ → ℕ × ℕ) (p : ℕ × ℕ) : Prop :=\n  p = (0, 0) ∨ ∃ n : ℕ, positions n = p\n\ndef twoSplythoffLosingTable (positions : ℕ → ℕ × ℕ) : Prop :=\n  (∀ n : ℕ, (positions n).1 ≤ (positions n).2 ∧ positions n ≠ (0, 0)) ∧\n  StrictMono (fun n => (positions n).1) ∧\n  (∀ p : ℕ × ℕ, p.1 ≤ p.2 →\n    (twoSplythoffIsListed positions p ↔\n      ¬ ∃ q : ℕ × ℕ, twoSplythoffMove p q ∧ twoSplythoffIsListed positions q))\n\ndef twoSplythoffStep (positions : ℕ → ℕ × ℕ) (n : ℕ) : ℤ × ℤ :=\n  (((positions (n + 1)).1 : ℤ) - (positions n).1,\n   ((positions (n + 1)).2 : ℤ) - (positions n).2)\n\ndef twoSplythoffImageStart (σ : Fin 3 → List (Fin 3)) (word : ℕ → Fin 3) : ℕ → ℕ\n  | 0 => 0\n  | n + 1 => twoSplythoffImageStart σ word n + (σ (word n)).length\n\ndef wishpool_target_prop : Prop :=\n  ∃ (positions : ℕ → ℕ × ℕ) (word : ℕ → Fin 3)\n    (decode : Fin 3 → ℤ × ℤ) (σ : Fin 3 → List (Fin 3)),\n    twoSplythoffLosingTable positions ∧\n    Function.Injective decode ∧ Function.Surjective word ∧\n    (∀ n : ℕ, decode (word n) = twoSplythoffStep positions n) ∧\n    (∀ a : Fin 3, 0 < (σ a).length) ∧\n    (∃ a : Fin 3, 1 < (σ a).length) ∧\n    (∀ (n : ℕ) (j : Fin (σ (word n)).length),\n      word (twoSplythoffImageStart σ word n + j.val) = (σ (word n)).get j)\n",
+    "state": "preparing",
+    "target_digest": "14ad5f28f27405afd10cb9046ac677cab0236775feee97ef3c42d617482e7cb3"
+  },
+  "target_id": "proposition"
+}

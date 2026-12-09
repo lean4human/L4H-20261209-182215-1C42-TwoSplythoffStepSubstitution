@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "A nonempty pile may be reduced to zero, and a zero pile cannot itself be reduced. The other pile may already be empty.",
+      "clause": "single-move",
+      "conclusion": "The successor stores the remainders in increasing order, giving the same unordered two-pile position as in play.",
+      "definitions": "A single replaces exactly one coordinate by a strictly smaller natural number and sorts the resulting pair by minimum and maximum.",
+      "dependencies": "This branch uses natural order and the sorting definition. Section 10 inherits single moves from a-Wythoff in Section 1.",
+      "hypotheses": "The strict decrease enforces a positive removal from the selected pile. Naturality of its remainder enforces the upper bound.",
+      "nonvacuity": "For example, reducing the second pile of (0, 1) to zero gives the terminal position (0, 0).",
+      "quantifiers": "For each starting pair, the move relation ranges over natural remainders and permits either pile to be the one reduced.",
+      "scope_and_credit": "Fokkink and Rust recall the single-move rule in Section 1 and carry it into the a-Splythoff extension in Section 10.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The strict bound allows equal removals and removals differing by one. An empty starting pile rules out both positive removals.",
+      "clause": "double-move",
+      "conclusion": "The ordinary double move produces the sorted remainders. The next branch permits a split when one remainder is zero.",
+      "definitions": "The natural difference of the maximum and minimum removals equals the integer absolute difference of those removals.",
+      "dependencies": "Sorting and bounded natural subtraction implement the symmetric two-pile rule stated for a-Wythoff and recalled in Section 10.",
+      "hypotheses": "The four inequalities require both removals to be positive and within their respective piles, including equality at the upper bounds.",
+      "nonvacuity": "Removing one and two counters from piles of those sizes gives (0, 0), an instance that uses unequal removals.",
+      "quantifiers": "The follower relation existentially chooses natural removals for both of the given piles. The bound is fixed at two throughout.",
+      "scope_and_credit": "This is Fokkink and Rust’s a-Splythoff rule specialized to a = 2, with both choices of which pile loses more counters.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A remainder of zero or one admits no positive split. An unsplit double remains available when both piles are cleared.",
+      "clause": "split-move",
+      "conclusion": "Every permitted allocation into two positive piles has a sorted representative satisfying the stated sum equation.",
+      "definitions": "A split redistributes the sum of the remainders after a pile reaches zero. A positive first coordinate and sorting make both new piles positive.",
+      "dependencies": "The sum condition uses only the already bounded remainders. The split branch sits inside the double, implementing Sections 2 and 10.",
+      "hypotheses": "The preceding bounds, positivity and absolute difference condition on removals apply before the branch that requires a cleared pile.",
+      "nonvacuity": "From (2, 5), removing two counters from each pile leaves three and allows the split to (1, 2).",
+      "quantifiers": "Each split uses removals chosen by the double-move existential. The follower relation ranges over all pairs satisfying the split conditions.",
+      "scope_and_credit": "Section 10 extends the authors’ split move to a-Wythoff and keeps the requirement that a double clear a pile.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The origin has no move and is included in the recursion. A sorted pair (0, b) with b positive can reach the origin by a single.",
+      "clause": "losing-position-recurrence",
+      "conclusion": "The biconditional says exactly that a position is losing if it has no losing follower. Induction on pile sum makes the classification unique.",
+      "definitions": "A pair is listed if it is the origin or appears in the nonzero sequence. Each follower of a sorted pair is itself sorted.",
+      "dependencies": "The move relation and normal-play recursion determine the losing set. No Grundy values beyond recognition of losing positions enter the target.",
+      "hypotheses": "Each legal move strictly decreases the total pile size, since a split conserves the sum only after the preceding positive removals.",
+      "nonvacuity": "The rules supply a terminal losing position and winning positions with a move to it, giving both outcomes in the recurrence.",
+      "quantifiers": "The biconditional is required for every sorted natural pair, with the absence of a losing follower tested over every natural pair.",
+      "scope_and_credit": "Sections 1 and 3 give the normal-play meaning and general recursive characterization used with the Section 10 rules.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Index zero labels the first nonzero position. The origin is included separately for play and contributes no entry to this sequence.",
+      "clause": "nonzero-ordered-table",
+      "conclusion": "Together with the biconditional and listed predicate, these conditions list every nonzero losing pair once in increasing first-coordinate order.",
+      "definitions": "The first and second coordinates are the smaller and larger pile sizes. Strict monotonicity makes the order the one displayed in Table 9.",
+      "dependencies": "Uniqueness and completeness follow from the losing-set recurrence. The natural first coordinates supply the order of its nonzero entries.",
+      "hypotheses": "The recurrence fixes membership in the entire losing set. Two different losing pairs cannot share a first coordinate because a single joins them.",
+      "nonvacuity": "If the losing set were finite with every coordinate at most M, take (L, 3L) with L greater than M + 1. A single retains a large coordinate, a double retains a gap at least 2L minus 1, and clearing the smaller pile leaves a sum at least 2L minus 1. None can reach that finite set, a contradiction.",
+      "quantifiers": "The sequence is existentially chosen in the target and defined at every natural index beginning at zero. Each entry must satisfy the table predicate.",
+      "scope_and_credit": "Table 9 starts at (1, 3) and orders the nonzero losing positions by their A coordinate. The audit uses the complete table described by the question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first comparison is from (1, 3) to (2, 8) in Table 9. The second-coordinate difference is permitted to have either sign in the definition.",
+      "clause": "signed-successive-steps",
+      "conclusion": "The step is the difference between consecutive columns of the table, with first-coordinate change first and second-coordinate change second.",
+      "definitions": "Both coordinates are subtracted as integers in the order next minus current. The displayed formula denotes that ordered difference vector.",
+      "dependencies": "This helper needs the indexed positions and integer subtraction. It adds no order condition on the second-coordinate sequence.",
+      "hypotheses": "The input sequence obeys the losing-table predicate. Coordinate sorting applies to positions, and strict increase applies to the first coordinate.",
+      "nonvacuity": "The first two columns give the outgoing step (1, 5). Subsequent columns furnish the distinct printed steps (2, 4) and (1, 3).",
+      "quantifiers": "The definition takes every natural index n and compares the listed pair at its successor with the pair at n.",
+      "scope_and_credit": "The orientation is the one used in the caption of Table 9, where the first code letter refers to the outgoing difference from the first column.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A coding omitting a letter or identifying two letters would violate the corresponding condition. All indices beginning at zero must be coded.",
+      "clause": "three-letter-step-code",
+      "conclusion": "The coding condition makes the letters and step types correspond bijectively. Their order in the infinite word follows the table.",
+      "definitions": "The infinite word is a function from natural indices to Fin 3. The decoder maps a letter to a signed ordered pair of integers.",
+      "dependencies": "The code relies on the step definition and the three-element alphabet. Decoder values are existential witnesses.",
+      "hypotheses": "The decoder is injective and the word reaches all three letters. The step equality then identifies the decoder image with all realized steps.",
+      "nonvacuity": "Table 9 already exhibits three distinct steps with the three printed codes. The target requires the correspondence on the infinite table.",
+      "quantifiers": "The outer proposition asks for a word and decoder, and the displayed conjuncts require decoding equality at every natural index.",
+      "scope_and_credit": "Table 9 supplies the authors’ candidate labels. The second sentence of the Question asks for the existence of a three-letter substitution coding.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Images of length one are allowed. If every image has length one and the word uses all three letters, a fixed word would force the identity on the alphabet.",
+      "clause": "nontrivial-substitution",
+      "conclusion": "Every image can be concatenated into the infinite word, and at least one letter expands to more than one letter.",
+      "definitions": "An image is a finite list over Fin 3. The conditions give the nonerasing, nontrivial substitution convention used in the frozen wording.",
+      "dependencies": "Finiteness follows from List and the alphabet follows from Fin 3. The image conditions also make the block starts unbounded.",
+      "hypotheses": "The explicit convention is supported by the growing substitutions used in the paper. With all letters present, one expanded image suffices for nontriviality.",
+      "nonvacuity": "Tribonacci has images 01, 02 and 0, so it meets the image conditions and illustrates the authors’ intended class.",
+      "quantifiers": "The substitution is existentially quantified. Positivity is required for each of the three images and strict expansion for at least one.",
+      "scope_and_credit": "Section 4 defines the k-bonacci candidates. Nonempty images and the exclusion of the automatic identity solution are explicit formalization conventions for Section 10.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first block starts at zero. The finite index type permits precisely its in-range offsets, including the last symbol of a one-letter block.",
+      "clause": "infinite-fixed-point",
+      "conclusion": "Pointwise equality throughout these consecutive blocks is equivalent to equality of the entire word with the concatenation of its images.",
+      "definitions": "The image-start function starts at zero and recursively adds the image lengths of the preceding letters. Offset j indexes the current block.",
+      "dependencies": "This clause depends on the recursive image starts and the image-length and step-code clauses. It fixes the whole indexed step word.",
+      "hypotheses": "Every block has positive length. The cumulative starts therefore increase by at least one at each index and run past every natural position.",
+      "nonvacuity": "Positive lengths and unbounded starts make every natural word index subject to the equality, so it cannot hold by checking only a finite prefix.",
+      "quantifiers": "The frozen proposition existentially chooses the substitution and tests every natural block number and each valid index in the corresponding finite image.",
+      "scope_and_credit": "Fokkink and Rust ask whether the code word is fixed under a substitution. Table 9 supplies finite evidence for a candidate, and the Lean proposition asks the positive existence question.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "72b3897c1ace665dab08ff524e8a57e7af3d4c5c260e179da09612f8214eaff5",
+  "repository": "lean4human/L4H-20261209-182215-1C42-TwoSplythoffStepSubstitution",
+  "reviewer_operation": "site-review-hV3oTLcFNYrqgyRfTZU6HgMicPjfsjnWxP8AiGvWNcc",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen original statement and assumptions are fully covered by the single, double and split moves, sorted natural positions, normal-play recursion, complete nonzero table, signed consecutive differences, coding of the three realized types, image conditions and infinite fixed-point equality. Each excerpt is an exact substring of the frozen README and each Lean fragment an exact substring of the frozen target. The affirmative a = 2 branch and the nontrivial, nonerasing substitution convention are explicit in both languages. Table 9 gives finite evidence for the Tribonacci candidate and the fixed 2019 preprint leaves the infinite assertion open.",
+  "source_digest": "293e2cc051ea2ff151bab82ac489bfcef5458018389a6158166de602cdf764e9",
+  "target_id": "proposition"
+}
